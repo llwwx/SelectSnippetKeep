@@ -1,0 +1,1 @@
+{"name":"selectsnippetkeep","version":"0.1.0","private":true,"license":"0BSD","scripts":{"test":"node --test tests/core.test.cjs"}}

@@ -1,0 +1,4 @@
+{
+ "manifest_version":3,"name":"SelectSnippetKeep","version":"0.1.0","description":"Export explicitly selected web text as a local Markdown source note.",
+ "permissions":["activeTab","scripting"],"action":{"default_popup":"popup.html","default_title":"SelectSnippetKeep"}
+}
