@@ -1,6 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 630"><rect width="1080" height="630" fill="#101827"/><rect width="1080" height="8" fill="#c1a1f2"/><text x="55" y="68" font-family="monospace" font-size="22" letter-spacing="3" fill="#c1a1f2">CHROMIUM / MV3</text><text x="55" y="135" font-family="sans-serif" font-size="48" font-weight="700" fill="#eaf3ff">SelectSnippetKeep</text><text x="55" y="182" font-family="sans-serif" font-size="21" fill="#b0c4d9">Real local verification receipt</text>
-<rect x="55" y="222" width="970" height="65" rx="9" fill="#1a2a40" stroke="#354b64"/><circle cx="86" cy="254" r="8" fill="#c1a1f2"/><text x="112" y="262" font-family="sans-serif" font-size="24" fill="#e7eef8">3 Node tests</text>
-<rect x="55" y="305" width="970" height="65" rx="9" fill="#1a2a40" stroke="#354b64"/><circle cx="86" cy="337" r="8" fill="#c1a1f2"/><text x="112" y="345" font-family="sans-serif" font-size="24" fill="#e7eef8">5 popup browser checks</text>
-<rect x="55" y="388" width="970" height="65" rx="9" fill="#1a2a40" stroke="#354b64"/><circle cx="86" cy="420" r="8" fill="#c1a1f2"/><text x="112" y="428" font-family="sans-serif" font-size="24" fill="#e7eef8">Markdown download matched</text>
-<rect x="55" y="471" width="970" height="65" rx="9" fill="#1a2a40" stroke="#354b64"/><circle cx="86" cy="503" r="8" fill="#c1a1f2"/><text x="112" y="511" font-family="sans-serif" font-size="24" fill="#e7eef8">Mock Chrome API; no native host test</text>
-<text x="55" y="602" font-family="monospace" font-size="18" fill="#8ba6be">Linux CPU • synthetic fixtures • hosted CI not triggered</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title" lang="en">
+<title id="title">SelectSnippetKeep · Local execution</title>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="364" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
+<rect x="20" y="17" width="920" height="330" rx="13" fill="#08121f" stroke="#2a425e" opacity="1"/>
+<rect x="21" y="18" width="918" height="42" rx="12" fill="#192f48" stroke="none" opacity="1"/>
+<rect x="21" y="38" width="918" height="22" rx="0" fill="#192f48" stroke="none" opacity="1"/>
+<circle cx="45" cy="39" r="5" fill="#ff9a9d"/>
+<circle cx="65" cy="39" r="5" fill="#ffbf81"/>
+<circle cx="85" cy="39" r="5" fill="#cfacff"/>
+<text x="119" y="44" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">Terminal · local run</text>
+<text x="911" y="44" text-anchor="end" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#cfacff">Exit 0</text>
+<g xml:space="preserve" style="white-space:pre">
+<text x="44" y="94" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="19.00" font-weight="500" letter-spacing="0" fill="#c2d2e4">$ node -p "require('./core.js').toMarkdown(</text>
+<text x="44" y="119" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="19.00" font-weight="500" letter-spacing="0" fill="#c2d2e4">    require('./examples/selection.json'))"</text>
+<path d="M44 135L909 135" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<text x="45" y="158" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff"># Source excerpt</text>
+<text x="45" y="206" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">Title: Field notes</text>
+<text x="45" y="230" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">Source: &lt;https://example.org/notes&gt;</text>
+<text x="45" y="278" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">```text</text>
+<text x="45" y="302" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">The sample contains two records.</text>
+<text x="45" y="326" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">```</text>
+</g>
+</svg>
