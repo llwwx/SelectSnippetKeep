@@ -1,5 +1,5 @@
 {
   "text": "The sample contains two records.",
   "title": "Field notes",
-  "url": "https://example.org/notes?group=alpha#summary"
+  "url": "https://example.org/?group=alpha#summary"
 }

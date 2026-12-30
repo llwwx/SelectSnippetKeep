@@ -18,7 +18,7 @@
 node -p "require('./core.js').toMarkdown(require('./examples/selection.json'))"
 ```
 
-[Input](examples/selection.json) `/notes?group=alpha#summary` → [saved note](examples/note.md) `https://example.org/notes`. The extension reads selected text in the top frame of HTTP(S) pages only. Check the note for private content before sharing.
+[Input](examples/selection.json) `/?group=alpha#summary` → [saved note](examples/note.md) `https://example.org/`. The extension reads selected text in the top frame of HTTP(S) pages only. Check the note for private content before sharing.
 
 ## Why it helps
 
@@ -65,11 +65,11 @@ Changing the filter updates the generated source line and preserves edits elsewh
 const { toMarkdown } = require('./core.js');
 const note = toMarkdown({
   ...require('./examples/selection.json'),
-  url: 'https://example.org/notes?id=3&search=private&id=8#top',
+  url: 'https://example.org/?id=3&search=private&id=8#top',
   includeQuery: true,
   queryKeys: ['id']
 });
-require('node:assert/strict').equal(note.split('\n')[3], 'Source: <https://example.org/notes?id=3&id=8>');
+require('node:assert/strict').equal(note.split('\n')[3], 'Source: <https://example.org/?id=3&id=8>');
 ```
 
 ## Input and output
@@ -78,7 +78,7 @@ require('node:assert/strict').equal(note.split('\n')[3], 'Source: <https://examp
 {
   "text": "The sample contains two records.",
   "title": "Field notes",
-  "url": "https://example.org/notes?group=alpha#summary"
+  "url": "https://example.org/?group=alpha#summary"
 }
 ```
 

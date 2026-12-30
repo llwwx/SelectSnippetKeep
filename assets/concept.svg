@@ -8,10 +8,10 @@
 <rect x="35" y="307" width="4" height="16" rx="2" fill="#cfacff" stroke="none" opacity="1"/>
 <text x="52" y="321" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">Query retention is optional. Fragments and URL credentials are always removed.</text>
 <text x="40" y="102" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="500" letter-spacing="0" fill="#9db3ce">Original URL</text>
-<text x="40" y="138" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">https://example.org/notes?group=alpha#summary</text>
+<text x="40" y="138" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">https://example.org/?group=alpha#summary</text>
 <path d="M40 160L918 160" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
 <text x="42" y="204" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="500" letter-spacing="0" fill="#9db3ce">Default</text>
-<text x="227" y="204" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">Source: &lt;https://example.org/notes&gt;</text>
+<text x="227" y="204" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">Source: &lt;https://example.org/&gt;</text>
 <text x="42" y="252" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="500" letter-spacing="0" fill="#9db3ce">Keep query</text>
-<text x="227" y="252" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#ffbf81">Source: &lt;https://example.org/notes?group=alpha&gt;</text>
+<text x="227" y="252" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#ffbf81">Source: &lt;https://example.org/?group=alpha&gt;</text>
 </svg>

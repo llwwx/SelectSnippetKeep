@@ -16,7 +16,7 @@
 <path d="M44 135L909 135" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
 <text x="45" y="158" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff"># Source excerpt</text>
 <text x="45" y="206" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">Title: Field notes</text>
-<text x="45" y="230" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">Source: &lt;https://example.org/notes&gt;</text>
+<text x="45" y="230" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">Source: &lt;https://example.org/&gt;</text>
 <text x="45" y="278" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">```text</text>
 <text x="45" y="302" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">The sample contains two records.</text>
 <text x="45" y="326" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">```</text>
