@@ -155,3 +155,59 @@ test("changing filters retains manual notes and a new capture resets all query c
   assert.equal(nodes.keys.value, "");
   assert.doesNotMatch(nodes.preview.value, /private|id=3|My edits/);
 });
+
+test("the popup reports UTF-8 bytes and never claims a manual source was filtered", async () => {
+  const vm = require("node:vm"),
+    fs = require("node:fs"),
+    path = require("node:path");
+  const nodes = {};
+  for (const id of [
+    "capture",
+    "status",
+    "query",
+    "keys",
+    "field",
+    "policy",
+    "save",
+    "preview",
+    "size",
+  ])
+    nodes[id] = { value: "", checked: false, disabled: false };
+  const chrome = {
+    tabs: { query: async () => [{ id: 1 }] },
+    scripting: {
+      executeScript: async () => [
+        { result: { title: "Example", url: "https://example.org/?s=erase&id=1", text: "地图 🌿" } },
+      ],
+    },
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../popup.js"), "utf8"), {
+    document: { getElementById: (id) => nodes[id] },
+    chrome,
+    toMarkdown,
+    TextEncoder,
+  });
+  await nodes.capture.onclick();
+  assert.equal(nodes.field.hidden, true);
+  assert.equal(nodes.policy.textContent, "Query off");
+  assert.equal(nodes.size.textContent, Buffer.byteLength(nodes.preview.value) + " bytes");
+  nodes.query.checked = true;
+  nodes.query.onchange();
+  assert.equal(nodes.policy.textContent, "All names");
+  assert.equal(nodes.field.hidden, false);
+  nodes.keys.value = "id";
+  nodes.keys.oninput();
+  assert.equal(nodes.policy.textContent, "Filtered");
+  assert.match(nodes.preview.value, /\?id=1>/);
+  nodes.preview.value = nodes.preview.value.replace("Source:", "URL:");
+  nodes.preview.oninput();
+  assert.equal(nodes.policy.textContent, "Check URL");
+  nodes.query.checked = false;
+  nodes.query.onchange();
+  assert.equal(nodes.save.disabled, true);
+  assert.equal(nodes.policy.textContent, "Check URL");
+  nodes.preview.value = "";
+  nodes.preview.oninput();
+  assert.equal(nodes.size.textContent, "0 bytes");
+  assert.equal(nodes.save.disabled, true);
+});

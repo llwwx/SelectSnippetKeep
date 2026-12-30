@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="SelectSnippetKeep · Keep a quotation and its source in one Markdown file." width="730">
-
-**Keep a quotation and its source in one Markdown file.**
-
-<img src="assets/badges.svg" alt="Chromium MV3 · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="SelectSnippetKeep · Keep the words with their source.">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/SelectSnippetKeep/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/SelectSnippetKeep/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/SelectSnippetKeep/issues)
 
-[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Permissions and limits](#permissions-and-limits) · [Development](#development) · [License](#license)
+**Save selected web text as a Markdown note with its source. Preview the excerpt and choose how much of the URL to keep.**
 
 </div>
 
@@ -19,6 +15,23 @@ node -p "require('./core.js').toMarkdown(require('./examples/selection.json'))"
 ```
 
 [Input](examples/selection.json) `/?group=alpha#summary` → [saved note](examples/note.md) `https://example.org/`. The extension reads selected text in the top frame of HTTP(S) pages only. Check the note for private content before sharing.
+
+<div align="center">
+
+[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Permissions and limits](#permissions-and-limits) · [Development](#development) · [License](#license)
+
+</div>
+
+<p align="center"><img src="assets/popup.png" width="384" alt="The real popup loads Field notes with simulated tab APIs, removes the query and displays the Markdown size."></p>
+
+**Before saving** · Check the cleaned source and the size of the Markdown in UTF-8 bytes. The screenshot uses the bundled selection in the popup with simulated browser APIs.
+
+| Source badge | What to check |
+| --- | --- |
+| **Query off** | The generated link drops the query by default. |
+| **All names** | Query retention is on. An empty names field keeps every parameter. |
+| **Filtered** or **No names** | Only listed names survive. Commas or spaces alone keep none. |
+| **Check URL** | You edited the source line. Check the link in the Markdown yourself. |
 
 ## Why it helps
 
@@ -97,6 +110,8 @@ The return value is a Markdown string. The downloaded file contains your final p
 The manifest requests `activeTab` and `scripting`. There is no background process, persistent storage, host permission list or upload. Restricted browser pages and selections inside iframes are unsupported. The title, path and selected text can still contain sensitive details. Review them before sharing.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Chromium MV3 · 0BSD">
 
 [CI](.github/workflows/ci.yml) runs the [tests](tests/core.test.cjs) on Node.js 22 and 24 across Linux, Windows and macOS. The popup test substitutes the Chrome API. It exercises successful capture, query opt-in and a failed second capture. Testing the native permissions prompt requires loading the extension in a browser.
 

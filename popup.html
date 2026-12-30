@@ -1,112 +1,353 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>SelectSnippetKeep</title
-  ><style>
-    :root {
-      color-scheme: dark;
-      font: 14px system-ui;
-      background: #101827;
-      color: #edf5ff;
-    }
-    body {
-      width: 350px;
-      padding: 15px;
-      margin: 0;
-      box-sizing: border-box;
-    }
-    h1 {
-      font-size: 23px;
-      margin: 7px 0;
-      letter-spacing: -0.04em;
-    }
-    p,
-    small {
-      color: #b6cbe2;
-      line-height: 1.45;
-    }
-    textarea {
-      box-sizing: border-box;
-      width: 100%;
-      height: 165px;
-      border-radius: 8px;
-      background: #0b1727;
-      color: #e9f2ff;
-      border: 1px solid #48617d;
-      padding: 8px;
-      font:
-        12px ui-monospace,
-        monospace;
-    }
-    button {
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: #75d9c7;
-      color: #092e2b;
-      border: 0;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button:disabled {
-      opacity: 0.45;
-    }
-    label {
-      display: block;
-      margin: 8px 0;
-    }
-    input {
-      accent-color: #75d9c7;
-    }
-    button:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid #9dc7fb;
-    }
-    #status {
-      color: #9be8d5;
-    }
-    #keys {
-      box-sizing: border-box;
-      width: 100%;
-      background: #0b1727;
-      color: #edf5ff;
-      border: 1px solid #48617d;
-      border-radius: 6px;
-      padding: 7px;
-    }
-    #keys:disabled {
-      opacity: 0.58;
-    }
-    input:focus-visible {
-      outline: 2px solid #9dc7fb;
-    }
-    p {
-      margin: 9px 0;
-    }</style
-  ><small>LOCAL / SOURCE NOTE</small>
-  <h1>SelectSnippetKeep</h1>
-  <p>Select text on a web page, then click capture. Review the Markdown before saving.</p>
-  <button id="capture">Capture selection</button
-  ><label><input id="query" type="checkbox" /> Keep URL query string</label
-  ><label for="keys">Keep only these names (comma-separated)</label>
-  <input
-    id="keys"
-    type="text"
-    autocomplete="off"
-    disabled
-    placeholder="Blank keeps all when checked"
-  />
-  <p id="status" role="status">No capture yet</p>
-  <label for="preview">Editable Markdown</label
-  ><textarea id="preview" spellcheck="false"></textarea
-  ><button id="save" disabled>Download .md</button>
-  <p>
-    <small
-      >No telemetry, storage, background access or upload. Query and fragment removed by
-      default.</small
-    >
-  </p>
-  <script src="core.js"></script>
-  <script src="popup.js"></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SelectSnippetKeep · Source note</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f3e9;
+        --sheet: #fffefa;
+        --ink: #213c32;
+        --muted: #546359;
+        --line: #d7dacf;
+        --leaf: #1b5f48;
+        --safe: #dfecde;
+        --note: #793d24;
+        --warm: #fbe9c5;
+        --contrast: #fff;
+        font:
+          14px/1.42 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #18231f;
+          --sheet: #202f2a;
+          --ink: #f3f3e7;
+          --muted: #c0c9c3;
+          --line: #465950;
+          --leaf: #a5e6be;
+          --safe: #243f32;
+          --note: #ffcf91;
+          --warm: #523a1c;
+          --contrast: #132c20;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        width: 384px;
+        max-width: 100vw;
+        padding: 14px 18px;
+      }
+      header,
+      footer,
+      .row,
+      .tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 10px;
+        margin-bottom: 13px;
+      }
+      h1,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal 23px/1.1 Georgia,
+          serif;
+        letter-spacing: -0.5px;
+      }
+      h1 span {
+        font-style: italic;
+        color: var(--leaf);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .glyph {
+        color: var(--leaf);
+        display: flex;
+      }
+      .stamp {
+        font:
+          600 10.5px/1.3 Consolas,
+          monospace;
+        text-transform: uppercase;
+        color: var(--muted);
+        letter-spacing: 1px;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      label {
+        font-weight: 600;
+        display: block;
+      }
+      button {
+        border-radius: 6px;
+        background: var(--sheet);
+        cursor: pointer;
+        color: var(--leaf);
+        border: 1px solid var(--leaf);
+        font-weight: 650;
+        padding: 9px 12px;
+        min-height: 38px;
+      }
+      button:hover:not(:disabled) {
+        background: var(--safe);
+      }
+      :is(button, input, textarea):focus-visible {
+        outline: 3px solid var(--leaf);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.59;
+        cursor: default;
+      }
+      #capture {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        background: var(--leaf);
+        color: var(--contrast);
+      }
+      #capture:hover:not(:disabled) {
+        filter: brightness(1.12);
+      }
+      #status {
+        min-height: 36px;
+        font-size: 12.5px;
+        color: var(--muted);
+        padding: 7px 0;
+        overflow-wrap: anywhere;
+      }
+      .source {
+        padding: 10px 11px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--sheet);
+        margin-bottom: 13px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .row label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+      }
+      .row input {
+        height: 16px;
+        width: 16px;
+        margin: 0;
+        accent-color: var(--leaf);
+      }
+      #policy {
+        font-size: 11.5px;
+        color: var(--leaf);
+        font-weight: 600;
+        background: var(--safe);
+        padding: 3px 7px;
+        border-radius: 4px;
+      }
+      #policy.caution {
+        background: var(--warm);
+        color: var(--note);
+      }
+      #field {
+        margin-top: 8px;
+      }
+      #field label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      #keys {
+        border-radius: 4px;
+        background: var(--bg);
+        margin-top: 4px;
+        width: 100%;
+        height: 34px;
+        border: 1px solid var(--line);
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+      #keys::placeholder {
+        opacity: 1;
+        color: var(--muted);
+      }
+      #size {
+        font:
+          12px Consolas,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+      }
+      textarea {
+        width: 100%;
+        display: block;
+        resize: vertical;
+        min-height: 110px;
+        height: 173px;
+        tab-size: 2;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: var(--sheet);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        box-shadow: 0 3px 5px #1c39200a;
+        margin: 7px 0 10px;
+        padding: 10px 12px;
+        font:
+          13px/1.45 Consolas,
+          monospace;
+      }
+      textarea::placeholder {
+        font:
+          italic 16px/1.6 Georgia,
+          serif;
+        color: var(--muted);
+        opacity: 1;
+      }
+      footer {
+        align-items: center;
+      }
+      footer p {
+        font-size: 11.7px;
+        color: var(--muted);
+        max-width: 200px;
+        flex: 1;
+      }
+      #save {
+        white-space: nowrap;
+      }
+      @media (max-width: 345px) {
+        body {
+          padding: 12px;
+        }
+        .stamp {
+          display: none;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        .row {
+          gap: 5px;
+        }
+        .source {
+          padding: 8px;
+        }
+        .row label {
+          font-size: 12.5px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+        #save {
+          padding-inline: 9px;
+        }
+      }
+      @media (forced-colors: active) {
+        #policy,
+        button,
+        textarea {
+          border: 1px solid CanvasText;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="glyph"
+          ><svg
+            width="25"
+            height="25"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.3"
+            aria-hidden="true"
+          >
+            <path d="M4 4h23v25l-11-7-12 7zM10 10h11M10 16h6" /></svg
+        ></span>
+        <h1>Select<span>Snippet</span>Keep</h1>
+      </div>
+      <span class="stamp">Source note</span>
+    </header>
+    <main>
+      <button type="button" id="capture">
+        <svg
+          viewBox="0 0 20 20"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-width="1.65"
+          aria-hidden="true"
+        >
+          <path d="M3 7V3h4m6 0h4v4m0 6v4h-4M7 17H3v-4m3-5h8m-8 4h5" /></svg
+        >Capture selection
+      </button>
+      <p id="status" role="status">Select text on a web page, then capture it here.</p>
+      <section class="source" aria-label="Source URL">
+        <div class="row">
+          <label><input id="query" type="checkbox" />Keep URL query string</label
+          ><span id="policy">Query off</span>
+        </div>
+        <div id="field" hidden>
+          <label for="keys">Keep only these names (comma-separated)</label>
+          <input
+            id="keys"
+            type="text"
+            autocomplete="off"
+            disabled
+            spellcheck="false"
+            placeholder="Blank keeps all query parameters"
+          />
+        </div>
+      </section>
+      <div class="tools">
+        <label for="preview">Editable Markdown</label><span id="size">0 bytes</span>
+      </div>
+      <textarea
+        id="preview"
+        aria-describedby="status"
+        placeholder="Your excerpt, title and source will appear here."
+        spellcheck="false"
+      ></textarea>
+    </main>
+    <footer>
+      <p>No uploads. Capture removes URL fragments and credentials.</p>
+      <button type="button" id="save" disabled>Download .md</button>
+    </footer>
+    <script src="core.js"></script>
+    <script src="popup.js"></script>
+  </body>
 </html>

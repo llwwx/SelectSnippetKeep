@@ -4,6 +4,32 @@ let captured = null;
 let lastGenerated = null;
 const keys = $("keys");
 
+// Display what the generated source line will keep. A hand-edited URL is outside
+// that policy, so never imply that the user's own changes have been sanitized.
+function updateDetails() {
+  const preview = $("preview").value;
+  const badge = $("policy");
+  if ($("size")) {
+    const bytes = new TextEncoder().encode(preview).byteLength;
+    $("size").textContent = bytes.toLocaleString("en-US") + (bytes === 1 ? " byte" : " bytes");
+  }
+  if ($("field")) $("field").hidden = !$("query").checked;
+  if (!badge) return;
+  const manual =
+    preview.trim() && (!lastGenerated || preview.split("\n")[3] !== lastGenerated.split("\n")[3]);
+  const { includeQuery, queryKeys } = settings();
+  badge.className = manual || includeQuery ? "caution" : "";
+  badge.textContent = manual
+    ? "Check URL"
+    : !includeQuery
+      ? "Query off"
+      : queryKeys === undefined
+        ? "All names"
+        : queryKeys.length
+          ? "Filtered"
+          : "No names";
+}
+
 function settings() {
   const includeQuery = $("query").checked;
   const raw = keys?.value ?? "";
@@ -32,11 +58,13 @@ function refresh() {
     } else preview.value = note;
     lastGenerated = note;
     $("save").disabled = false;
-    $("status").textContent = "Captured · review the source and text before download.";
+    $("status").textContent = "Captured. Review the source and excerpt.";
   } catch (e) {
     $("status").textContent = e.message;
     if (lastGenerated === null) $("preview").value = "";
     $("save").disabled = true;
+  } finally {
+    updateDetails();
   }
 }
 $("capture").onclick = async () => {
@@ -51,6 +79,7 @@ $("capture").onclick = async () => {
   }
   $("status").textContent = "Reading selection…";
   $("preview").value = "";
+  updateDetails();
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id) throw Error("No active web tab");
@@ -74,13 +103,16 @@ $("capture").onclick = async () => {
 $("query").onchange = () => {
   if (keys) keys.disabled = !$("query").checked;
   if (captured) refresh();
+  else updateDetails();
 };
 if (keys)
   keys.oninput = () => {
     if (captured) refresh();
+    else updateDetails();
   };
 $("preview").oninput = () => {
   $("save").disabled = !$("preview").value.trim();
+  updateDetails();
 };
 $("save").onclick = () => {
   if ($("save").disabled) return;

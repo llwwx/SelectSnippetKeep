@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="SelectSnippetKeep · 把选中文字与来源保存到同一份 Markdown 文件。" width="730">
-
-**把选中文字与来源保存到同一份 Markdown 文件。**
-
-<img src="assets/badges.zh-CN.svg" alt="Chromium MV3 · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="SelectSnippetKeep · 留下原文，也留下出处。">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/SelectSnippetKeep/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/SelectSnippetKeep/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/SelectSnippetKeep/issues)
 
-[使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [权限与边界](#权限与边界) · [开发验证](#开发验证) · [许可](#许可)
+**把网页选区与出处存成 Markdown 笔记，保存前预览摘录并选择要保留的链接信息。**
 
 </div>
 
@@ -19,6 +15,23 @@ node -p "require('./core.js').toMarkdown(require('./examples/selection.json'))"
 ```
 
 [输入](examples/selection.json) `/?group=alpha#summary` → [笔记](examples/note.md) `https://example.org/`。扩展只读取 HTTP(S) 页面顶层的选中文字，分享前请检查笔记中的隐私内容。
+
+<div align="center">
+
+[使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [权限与边界](#权限与边界) · [开发验证](#开发验证) · [许可](#许可)
+
+</div>
+
+<p align="center"><img src="assets/popup.png" width="384" alt="真实弹窗使用模拟标签页载入 Field notes，默认移除查询串并显示 Markdown 文件大小。"></p>
+
+**下载前核对** · 在弹窗里查看清理后的来源和预计保存的 UTF-8 字节数。示意图使用仓库里的选区样例和模拟浏览器接口。
+
+| 来源标记 | 应该检查什么 |
+| --- | --- |
+| **Query off** | 默认移除查询串。 |
+| **All names** | 查询已开启，名称栏留空会保留全部参数。 |
+| **Filtered** 或 **No names** | 只保留指定名称。若仅输入逗号或空格，则不保留任何参数。 |
+| **Check URL** | 来源行经过手动修改。请直接核对 Markdown 中的链接。 |
 
 ## 使用场景
 
@@ -97,6 +110,8 @@ require('node:assert/strict').equal(note.split('\n')[3], 'Source: <https://examp
 清单只申请 `activeTab` 和 `scripting`。扩展没有后台进程、持久存储、站点权限列表或上传功能。受限页面和 iframe 内的选择无法捕获。标题、网址路径和正文仍可能泄露敏感信息，分享前请检查。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Chromium MV3 · 0BSD">
 
 [CI](.github/workflows/ci.yml) 在 Linux、Windows 和 macOS 上使用 Node.js 22 与 24 运行[测试](tests/core.test.cjs)。弹窗测试模拟 Chrome API，覆盖捕获成功、查询串开关和再次捕获失败。原生权限提示需在浏览器中实际加载扩展后验证。
 

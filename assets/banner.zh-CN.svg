@@ -1,36 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title" lang="zh-CN">
-<title id="title">SelectSnippetKeep · 把选中文字与来源保存到同一份 Markdown 文件。</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<path d="M555 0L429 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M587 0L461 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M619 0L493 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M651 0L525 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M683 0L557 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M715 0L589 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M747 0L621 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M779 0L653 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M811 0L685 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M843 0L717 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M875 0L749 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M907 0L781 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M939 0L813 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M971 0L845 280" stroke="#cfacff13" stroke-width="1" stroke-dasharray="none"/>
-<rect x="38" y="40" width="25" height="5" rx="2" fill="#cfacff" stroke="none" opacity="1"/>
-<text x="76" y="48" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="700" letter-spacing="1.35" fill="#cfacff">CHROMIUM 扩展</text>
-<text x="36" y="120" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="49.15" font-weight="700" letter-spacing="-1.4" fill="#f6f9ff">SelectSnippetKeep</text>
-<text x="39" y="166" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">把选中文字与来源保存到同一份 Markdown 文件。</text>
-<rect x="40" y="205" width="129" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="104.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">Manifest V3</text>
-<rect x="180" y="205" width="101" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="230.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">可编辑预览</text>
-<rect x="292" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="335" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">本地文件</text>
-<rect x="604" y="33" width="320" height="213" rx="14" fill="#0a1727" stroke="#36536e" opacity="1"/>
-<circle cx="632" cy="62" r="5" fill="#cfacff"/>
-<text x="648" y="67" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="1" fill="#9db3ce">本地运行</text>
-<text x="627" y="136" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="49.00" font-weight="700" letter-spacing="0" fill="#cfacff">2</text>
-<text x="629" y="168" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">扩展权限数</text>
-<path d="M629 187L898 187" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="630" y="220" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="15.00" font-weight="400" letter-spacing="0" fill="#9db3ce">core.js  /  toMarkdown</text>
+<title id="title">SelectSnippetKeep · 留下原文，也留下出处。</title>
+<defs></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#EDE9D9" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="747" cy="142" r="176" fill="#DDE2C7" stroke="none" stroke-width="1" opacity="1"/>
+<g transform="rotate(6 782 138)" opacity="1">
+<rect x="698" y="16" width="222" height="243" rx="5" fill="#C7CAAE" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="694" y="12" width="222" height="243" rx="5" fill="#F5F2E6" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M714 31L895 31" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 51L883 51" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 71L871 71" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 91L895 91" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 111L883 111" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 131L871 131" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 151L895 151" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 171L883 171" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 191L871 191" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 211L895 211" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M714 231L883 231" fill="none" stroke="#7F8769" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+</g>
+<g transform="rotate(-6 700 132)" opacity="1">
+<rect x="551" y="35" width="283" height="213" rx="3" fill="#BDC9AF" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="548" y="31" width="283" height="213" rx="3" fill="#FFFEF5" stroke="#BBBCA7" stroke-width="1" opacity="1"/>
+<text x="569" y="106" text-anchor="start" font-family="Georgia,Times New Roman,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="70" font-weight="600" letter-spacing="0" fill="#1B5F48" xml:space="preserve" style="white-space:pre;">“</text>
+<rect x="776" y="31" width="30" height="63" rx="0" fill="none" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M776 31h30v63l-15-13-15 13z" fill="#AA5335" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="570" y="111" width="220" height="19" rx="0" fill="#FFE09F" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M574 120L786 120" fill="none" stroke="#17382F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M574 139L760 139" fill="none" stroke="#17382F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M574 158L734 158" fill="none" stroke="#17382F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M570 181L799 181" fill="none" stroke="#AEB8A0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="570" y="214" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="500" letter-spacing="0" fill="#1B5F48" xml:space="preserve" style="white-space:pre;">https://example.org/</text>
+</g>
+<g transform="translate(39 27) scale(0.92)" color="#1B5F48" fill="none" stroke="#1B5F48" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h23v25l-11-7-12 7zM10 10h11M10 16h6"/></g>
+<text x="82" y="48" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="650" letter-spacing="2" fill="#1B5F48" xml:space="preserve" style="white-space:pre;">网页摘录</text>
+<text x="38" y="128" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="54" font-weight="680" letter-spacing="-1.6" fill="#17382F" xml:space="preserve" style="white-space:pre;">SelectSnippetKeep</text>
+<text x="41" y="171" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="24" font-weight="400" letter-spacing="0" fill="#465A52" xml:space="preserve" style="white-space:pre;">留下原文，也留下出处。</text>
+<path d="M42 212L78 212" fill="none" stroke="#1B5F48" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="42" y="248" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="500" letter-spacing="0" fill="#465A52" xml:space="preserve" style="white-space:pre;">默认链接处理</text>
+<text x="234" y="248" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="17" font-weight="600" letter-spacing="0" fill="#1B5F48" xml:space="preserve" style="white-space:pre;">移除查询与片段</text>
 </svg>

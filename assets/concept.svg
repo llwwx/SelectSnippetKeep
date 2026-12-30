@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title" lang="en">
 <title id="title">Keep the source, trim the URL Query retention is optional. Fragments and URL credentials are always removed.</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<text x="34" y="45" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#f6f9ff">Keep the source, trim the URL</text>
-<path d="M35 62L925 62" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<path d="M35 285L925 285" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<rect x="35" y="307" width="4" height="16" rx="2" fill="#cfacff" stroke="none" opacity="1"/>
-<text x="52" y="321" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">Query retention is optional. Fragments and URL credentials are always removed.</text>
-<text x="40" y="102" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="500" letter-spacing="0" fill="#9db3ce">Original URL</text>
-<text x="40" y="138" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">https://example.org/?group=alpha#summary</text>
-<path d="M40 160L918 160" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="42" y="204" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="500" letter-spacing="0" fill="#9db3ce">Default</text>
-<text x="227" y="204" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#cfacff">Source: &lt;https://example.org/&gt;</text>
-<text x="42" y="252" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="500" letter-spacing="0" fill="#9db3ce">Keep query</text>
-<text x="227" y="252" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#ffbf81">Source: &lt;https://example.org/?group=alpha&gt;</text>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#152A27"/><stop offset="1" stop-color="#2C3C32"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="344" rx="11" fill="url(#bg)" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="34" y="45" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#FFFAF0">Keep the source, trim the URL</text>
+<path d="M35 62L925 62" stroke="#5A6760" stroke-width="1" stroke-dasharray="none"/>
+<path d="M35 285L925 285" stroke="#5A6760" stroke-width="1" stroke-dasharray="none"/>
+<rect x="35" y="307" width="4" height="16" rx="2" fill="#FDDA94" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="52" y="321" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#EDE9D9">Query retention is optional. Fragments and URL credentials are always removed.</text>
+<text xml:space="preserve" style="white-space:pre" x="40" y="102" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="500" letter-spacing="0" fill="#CFCEC0">Original URL</text>
+<text xml:space="preserve" style="white-space:pre" x="40" y="138" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#FFFAF0">https://example.org/?group=alpha#summary</text>
+<path d="M40 160L918 160" stroke="#5A6760" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="42" y="204" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="500" letter-spacing="0" fill="#CFCEC0">Default</text>
+<text xml:space="preserve" style="white-space:pre" x="227" y="204" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#FDDA94">Source: &lt;https://example.org/&gt;</text>
+<text xml:space="preserve" style="white-space:pre" x="42" y="252" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="500" letter-spacing="0" fill="#CFCEC0">Keep query</text>
+<text xml:space="preserve" style="white-space:pre" x="227" y="252" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="500" letter-spacing="0" fill="#FFBC7F">Source: &lt;https://example.org/?group=alpha&gt;</text>
 </svg>
