@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="SelectSnippetKeep · 把选中文字与来源保存到同一份 Markdown 文件。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="SelectSnippetKeep · 把选中文字与来源保存到同一份 Markdown 文件。" width="730">
 
 **把选中文字与来源保存到同一份 Markdown 文件。**
 
@@ -11,6 +11,14 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [权限与边界](#权限与边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · 摘录网页文字时保留可追溯的来源。用 Node.js 22 或 24 在仓库根目录试跑格式化函数。
+
+```sh
+node -p "require('./core.js').toMarkdown(require('./examples/selection.json'))"
+```
+
+[输入](examples/selection.json) `/notes?group=alpha#summary` → [笔记](examples/note.md) `https://example.org/notes`。扩展只读取 HTTP(S) 页面顶层的选中文字，分享前请检查笔记中的隐私内容。
 
 ## 使用场景
 
@@ -26,7 +34,7 @@
 
 1. 下载并解压仓库，在 Chromium 系浏览器的扩展管理页启用**开发者模式**，选择**加载已解压的扩展程序**，指定包含 [manifest.json](manifest.json) 的文件夹。
 2. 在 HTTP 或 HTTPS 网页选择可见文字，打开扩展，点击 **Capture selection**。
-3. **先决定是否保留查询串，再编辑笔记。** 切换选项会根据最初捕获的内容重新生成预览。
+3. 默认移除查询串。如需保留，勾选 **Keep URL query string** 并输入所需参数名，再检查预览里的来源行。
 4. 检查标题、来源和正文，修改预览后点击 **Download .md**，保存 `source-excerpt.md`。
 
 [使用模拟 Chrome API 的弹窗预览](assets/popup.png) · [输入示例](examples/selection.json) · [预期笔记](examples/note.md)
@@ -47,6 +55,23 @@ require('node:assert/strict').equal(toMarkdown(input), expected);
 console.log(toMarkdown(input));
 ```
 
+### 保留记录编号并去除检索内容
+
+勾选 **Keep URL query string** 后输入 `id`。按网址中的原顺序精确匹配解码后、区分大小写的参数名，保留重复值。多个名称用逗号分隔。勾选后留空会保留**全部**参数。取消勾选则全部移除。每次重新捕获都会关闭查询串。
+
+改变筛选条件只更新自动生成的来源行，保留其他手动修改。若已移动或改写来源行，自动替换会停止，请人工检查或重新捕获。Node 接口接受精确参数名列表，名称可以含逗号。筛选时 `URLSearchParams` 会重新编码参数，可能使带签名的网址失效。
+
+```js
+const { toMarkdown } = require('./core.js');
+const note = toMarkdown({
+  ...require('./examples/selection.json'),
+  url: 'https://example.org/notes?id=3&search=private&id=8#top',
+  includeQuery: true,
+  queryKeys: ['id']
+});
+require('node:assert/strict').equal(note.split('\n')[3], 'Source: <https://example.org/notes?id=3&id=8>');
+```
+
 ## 输入与输出
 
 ```json
@@ -57,12 +82,13 @@ console.log(toMarkdown(input));
 }
 ```
 
- | 字段 | 规则 |
+| 字段 | 规则 |
 | --- | --- |
 | `text` | 非空白字符串，最多 100,000 个 UTF-16 码元，保留换行。 |
 | `title` | 缺省为 `Untitled`。换行改为空格，移除尖括号，转义 Markdown 链接标记。 |
 | `url` | 绝对 HTTP(S) 网址，始终去除登录凭据和片段。 |
 | `includeQuery` | 布尔值，默认为 `false`。只有明确打开才保留查询串。 |
+| `queryKeys` | 可选的非空字符串数组。开启查询串后只保留精确匹配的参数名。空数组不保留任何参数。 |
 
 函数返回 Markdown 字符串，下载内容与手动编辑后的最终预览一致。
 

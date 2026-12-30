@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="SelectSnippetKeep · Keep a quotation and its source in one Markdown file." width="960">
+<img src="assets/banner.svg" alt="SelectSnippetKeep · Keep a quotation and its source in one Markdown file." width="730">
 
 **Keep a quotation and its source in one Markdown file.**
 
@@ -11,6 +11,14 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Permissions and limits](#permissions-and-limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · Archive a quotation with a reproducible source link. Try the formatter in a checkout with Node.js 22 or 24.
+
+```sh
+node -p "require('./core.js').toMarkdown(require('./examples/selection.json'))"
+```
+
+[Input](examples/selection.json) `/notes?group=alpha#summary` → [saved note](examples/note.md) `https://example.org/notes`. The extension reads selected text in the top frame of HTTP(S) pages only. Check the note for private content before sharing.
 
 ## Why it helps
 
@@ -26,7 +34,7 @@ A pasted selection often loses the title and URL needed to retrace it. The popup
 
 1. Download and extract the repository. Open the Extensions page in a Chromium-based browser, enable **Developer mode** and select **Load unpacked**. Choose the folder containing [manifest.json](manifest.json).
 2. Select visible text on an HTTP or HTTPS page. Open the extension and click **Capture selection**.
-3. Decide whether to keep the query string **before editing**. Toggling the option regenerates the note from the captured selection.
+3. Leave the query off, or enable **Keep URL query string** and enter just the keys you need. Check the source line in the preview.
 4. Review the title, source and text. Edit the preview and choose **Download .md** to save `source-excerpt.md`.
 
 [Popup preview with a simulated Chrome API](assets/popup.png) · [Sample input](examples/selection.json) · [Expected note](examples/note.md)
@@ -47,6 +55,23 @@ require('node:assert/strict').equal(toMarkdown(input), expected);
 console.log(toMarkdown(input));
 ```
 
+### Retain a record ID and omit the search
+
+Enable **Keep URL query string** and type `id`. The filter matches decoded, case-sensitive names in URL order and preserves repeated values. Use commas for several names. A blank field with the box checked keeps **all** parameters. Uncheck the box to strip them all. Each new capture starts with the query off.
+
+Changing the filter updates the generated source line and preserves edits elsewhere. Moving or editing the source line prevents an automatic replacement. Review it manually or capture again. The Node API accepts a list of exact names, including names containing commas. Filtering re-encodes values with `URLSearchParams`, which may invalidate signed URLs.
+
+```js
+const { toMarkdown } = require('./core.js');
+const note = toMarkdown({
+  ...require('./examples/selection.json'),
+  url: 'https://example.org/notes?id=3&search=private&id=8#top',
+  includeQuery: true,
+  queryKeys: ['id']
+});
+require('node:assert/strict').equal(note.split('\n')[3], 'Source: <https://example.org/notes?id=3&id=8>');
+```
+
 ## Input and output
 
 ```json
@@ -63,6 +88,7 @@ console.log(toMarkdown(input));
 | `title` | Falls back to `Untitled`. Line breaks become spaces and angle brackets are removed. Markdown link markers are escaped. |
 | `url` | An absolute HTTP(S) URL. Credentials and fragments are always removed. |
 | `includeQuery` | Boolean, default `false`. A query survives only when explicitly enabled. |
+| `queryKeys` | Optional array of nonempty strings. With query retention enabled, copy exact matching keys only. An empty array keeps none. |
 
 The return value is a Markdown string. The downloaded file contains your final preview, including any manual edits.
 

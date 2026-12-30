@@ -86,3 +86,72 @@ test("popup clears the previous preview when a second capture fails", async () =
   assert.equal(nodes.save.disabled, true);
   assert.equal(nodes.capture.disabled, false);
 });
+
+test("keep only requested keys while retaining order, duplicates, and encoded values", () => {
+  const d = {
+    text: "selection",
+    url: "https://user:secret@example.org/path?id=1&q=private&id=2&title=a%20b#part",
+    includeQuery: true,
+  };
+  const note = toMarkdown({ ...d, queryKeys: ["title", "id", "id"] });
+  assert.match(note, /Source: <https:\/\/example.org\/path\?id=1&id=2&title=a\+b>/);
+  assert.doesNotMatch(note, /user|private|secret|part/);
+  for (const queryKeys of [[], ["other"], ["ID"]])
+    assert.match(toMarkdown({ ...d, queryKeys }), /path>/);
+  assert.doesNotMatch(toMarkdown({ ...d, queryKeys: ["id"], includeQuery: false }), /\?id=/);
+  for (const queryKeys of [null, "id", [null], [""], [1], Array(1)])
+    assert.throws(() => toMarkdown({ ...d, queryKeys }), /queryKeys/);
+});
+test("encoded keys, empty values and malicious titles stay in their own fields", () => {
+  const s = toMarkdown({
+    text: "Body",
+    title: "A\r\nSource: fake",
+    url: "https://example.org/p?%E6%A0%87=&other=1&%E6%A0%87=%23hi#x",
+    includeQuery: true,
+    queryKeys: ["标"],
+  });
+  assert.equal(s.split("\n")[3], "Source: <https://example.org/p?%E6%A0%87=&%E6%A0%87=%23hi>");
+});
+test("changing filters retains manual notes and a new capture resets all query choices", async () => {
+  const vm = require("node:vm"),
+    fs = require("node:fs"),
+    path = require("node:path"),
+    nodes = {};
+  for (const id of ["preview", "capture", "query", "save", "status", "keys"])
+    nodes[id] = { value: "", disabled: false, checked: false };
+  const chrome = {
+    tabs: { query: async () => [{ id: 1 }] },
+    scripting: {
+      executeScript: async () => [
+        { result: { url: "https://example.org/?id=3&private=yes", text: "Body" } },
+      ],
+    },
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../popup.js"), "utf8"), {
+    document: { getElementById: (id) => nodes[id] },
+    chrome,
+    toMarkdown,
+  });
+  await nodes.capture.onclick();
+  nodes.preview.value += "My edits";
+  nodes.preview.oninput();
+  nodes.query.checked = true;
+  nodes.query.onchange();
+  nodes.keys.value = "id";
+  nodes.keys.oninput();
+  assert.match(nodes.preview.value, /\?id=3>/);
+  assert.doesNotMatch(nodes.preview.value, /private/);
+  assert.ok(nodes.preview.value.endsWith("My edits"));
+  nodes.query.checked = false;
+  nodes.query.onchange();
+  assert.doesNotMatch(nodes.preview.value, /\?id/);
+  nodes.preview.value = nodes.preview.value.replace("Source:", "Citation:");
+  nodes.query.checked = true;
+  nodes.query.onchange();
+  assert.equal(nodes.save.disabled, true);
+  assert.ok(nodes.preview.value.includes("Citation:"));
+  await nodes.capture.onclick();
+  assert.equal(nodes.query.checked, false);
+  assert.equal(nodes.keys.value, "");
+  assert.doesNotMatch(nodes.preview.value, /private|id=3|My edits/);
+});
